@@ -182,13 +182,20 @@ async function coverCard({ album }) {
   ctx.textAlign = 'center'
   ctx.fillText(title, W / 2, y, W - PAD * 2)
   ctx.textAlign = 'right'
+  // 평점: 다른 글씨의 2배 크기
+  const spx = px * 2
+  const slh = lh * 2
+  ctx.font = font(spx)
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${-0.02 * spx}px`
   const score = album.score.toFixed(1)
   const sw = ctx.measureText(score).width
   ctx.fillStyle = ACCENT
-  const sy = Math.round((top - lh) / 2) // 평점: 상단 영역의 세로 가운데
-  ctx.fillRect(W - PAD - sw, sy, sw, lh)
+  const sy = Math.round((top - slh) / 2) // 평점: 상단 영역의 세로 가운데
+  ctx.fillRect(W - PAD - sw, sy, sw, slh)
   ctx.fillStyle = FG
   ctx.fillText(score, W - PAD, sy)
+  ctx.font = font(px)
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${-0.02 * px}px`
   ctx.textAlign = 'left'
 
   // 하단: 로고 (같은 가로 위치). 사이트에서 스크롤할 때처럼, 커버 색을 흐리게 번진 뒤

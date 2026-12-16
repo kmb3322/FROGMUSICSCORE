@@ -19,6 +19,8 @@ export default defineConfig(({ command }) => ({
     proxy: {
       [`${BASE}api`]: {
         target: API,
+        // Host를 127.0.0.1:8787 로 바꿔 보냄 — 안 그러면 Worker가 http → https 로 301 넘김
+        changeOrigin: true,
         rewrite: (p) => p.slice(BASE.length - 1),
       },
     },
