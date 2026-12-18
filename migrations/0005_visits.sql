@@ -3,20 +3,20 @@
 -- 위치·통신사는 Cloudflare가 붙여 주는 값(req.cf), 기기 정보는 브라우저가 보낸 값
 CREATE TABLE IF NOT EXISTS visits (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  created_at INTEGER NOT NULL,       -- 처음 연 시각 (ms)
-  updated_at INTEGER NOT NULL,       -- 마지막으로 받은 시각 (ms)
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
   session_id TEXT NOT NULL,
-  visitor TEXT,                      -- 브라우저 쿠키 id 해시 (같은 브라우저의 다른 날 방문을 이음)
-  path TEXT NOT NULL,                -- /26FW, /post/xxx, /write ...
-  album TEXT NOT NULL DEFAULT '',    -- ?album= (시즌 뷰어에서 본 리뷰). UNIQUE에 들어가므로 NULL 대신 ''
-  title TEXT,                        -- 그때 화면 제목
+  visitor TEXT,
+  path TEXT NOT NULL,
+  album TEXT NOT NULL DEFAULT '',
+  title TEXT,
   referrer TEXT,
-  query TEXT,                        -- 그 밖의 ?r= 같은 주소 꼬리
-  duration_ms INTEGER NOT NULL DEFAULT 0,  -- 화면에 보인 시간
-  active_ms INTEGER NOT NULL DEFAULT 0,    -- 그중 1분 안에 입력이 있던 시간
-  max_scroll INTEGER NOT NULL DEFAULT 0,   -- %
+  query TEXT,
+  duration_ms INTEGER NOT NULL DEFAULT 0,
+  active_ms INTEGER NOT NULL DEFAULT 0,
+  max_scroll INTEGER NOT NULL DEFAULT 0,
   interactions INTEGER NOT NULL DEFAULT 0,
-  admin INTEGER NOT NULL DEFAULT 0,        -- 글쓰기 로그인 상태였는지 (내 방문 거르기용)
+  admin INTEGER NOT NULL DEFAULT 0,
   ip TEXT, country TEXT, region TEXT, city TEXT, postal_code TEXT, lat TEXT, lon TEXT, timezone TEXT,
   asn INTEGER, org TEXT, colo TEXT, http TEXT, tls TEXT,
   ua TEXT, device TEXT, os TEXT, os_ver TEXT, browser TEXT, browser_ver TEXT, in_app TEXT, model TEXT,

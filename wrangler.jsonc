@@ -12,6 +12,23 @@
     // 모든 요청을 Worker가 먼저 받음 → http를 https로 넘기기 위해 (worker/index.js)
     "run_worker_first": true
   },
+  // Workers Logs · Traces (대시보드 Observability). 문제 생기면 대시보드에서 로그 확인
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": false
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true
+    },
+    "issues": {
+      "enabled": true
+    }
+  },
   // 글: D1 (SQL)
   "d1_databases": [
     {
