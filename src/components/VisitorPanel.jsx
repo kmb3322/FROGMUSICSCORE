@@ -240,9 +240,6 @@ export default function VisitorPanel() {
               {open.has(v.ip) && <Detail v={v} />}
             </div>
           ))}
-          <div className="visitor-muted visitor-note">
-            <Ko>체류 = 화면에 보인 시간, 활동 = 그중 1분 안에 클릭·입력이 있던 시간. 위치는 IP 기준 추정(통신사 위치일 수 있음).</Ko>
-          </div>
         </>
       )}
     </div>

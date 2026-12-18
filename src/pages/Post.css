@@ -375,9 +375,6 @@
   padding-left: 1em;
   color: var(--muted);
 }
-.visitor-note {
-  margin-top: var(--line);
-}
 @media (max-width: 768px) {
   .visitor-detail {
     grid-template-columns: minmax(0, 1fr);
