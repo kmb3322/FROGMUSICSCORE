@@ -29,6 +29,8 @@ export const api = {
     call(`/drafts/${id}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(draft) }),
   deleteDraft: (id) => call(`/drafts/${id}`, { method: 'DELETE' }),
   uploadImage: (blob) => call('/media', { method: 'POST', headers: { 'content-type': blob.type }, body: blob }),
+  // 접속자 정보 (글쓰기 화면 아래) — 로그인 필요. mine: 내(로그인 상태) 방문도 포함
+  visits: (days, mine) => call(`/visits?days=${days}${mine ? '&mine=1' : ''}`),
   // 링크 썸네일(og:image) 저장 — 로그인 필요
   uploadOg: (id, blob) => call(`/og/${id}`, { method: 'PUT', headers: { 'content-type': blob.type }, body: blob }),
 }

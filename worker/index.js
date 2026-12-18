@@ -11,6 +11,8 @@
 //   D1 deleted_posts : 삭제한 글 id — 기본 데이터 글도 숨김 (migrations/0004_deleted.sql)
 // 비밀번호: 시크릿 ADMIN_PASSWORD  (로컬은 .dev.vars)
 
+import { recordVisit, visitStats } from './visits.js'
+
 const WEEK = 60 * 60 * 24 * 7
 const MAX_IMAGE = 5 * 1024 * 1024 // 사진 한 장 5MB (브라우저에서 미리 압축해서 올림)
 const MAX_DRAFT = 512 * 1024
@@ -107,6 +109,12 @@ async function api(req, env, ctx, url) {
     )
   }
 
+  // 접속 기록 받기 (누구나 · 항상 204). 로그인 상태면 '내 방문'으로 표시해 목록에서 거를 수 있게
+  if (path === '/visit' && method === 'POST') {
+    await recordVisit(req, env, ctx, () => authed(req, env))
+    return new Response(null, { status: 204 })
+  }
+
   if (path === '/login' && method === 'POST') {
     if (!env.ADMIN_PASSWORD) return json({ error: 'not_configured' }, 500)
     const { password } = await req.json().catch(() => ({}))
@@ -131,6 +139,11 @@ async function api(req, env, ctx, url) {
 
   // ── 이하 로그인 필요 ──
   if (!(await authed(req, env))) return json({ error: 'unauthorized' }, 401)
+
+  // 접속자 정보 (글쓰기 화면 아래)
+  if (path === '/visits' && method === 'GET') {
+    return json(await visitStats(env, url))
+  }
 
   if (path === '/media' && method === 'POST') {
     const type = (req.headers.get('content-type') || '').split(';')[0]

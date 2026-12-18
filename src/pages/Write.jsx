@@ -5,6 +5,7 @@ import { fromServer, useData } from '../data/store'
 import { publishOg } from '../share/og'
 import { albumCategory, albumSeason, allSeasons, categoriesOf, seasonLabel } from '../data/seasons'
 import LogoRow from '../components/LogoRow'
+import VisitorPanel from '../components/VisitorPanel'
 import { imageRatio } from '../components/PostImages'
 import Ko from '../Ko'
 import './Post.css'
@@ -714,6 +715,9 @@ export default function Write() {
           ))}
         </div>
       )}
+
+      {/* 접속자 정보: IP별 위치·통신사·기기·체류 시간 (로그인 확인 뒤에만) */}
+      {authed && <VisitorPanel />}
     </div>
   )
 }

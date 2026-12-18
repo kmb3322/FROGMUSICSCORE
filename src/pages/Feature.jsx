@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { useData } from '../data/store'
 import { byWriter, metaLines, SITE } from '../data/seasons'
@@ -9,6 +9,7 @@ import FeatureFlow from '../components/FeatureFlow'
 import { makeFeatureCards } from '../share/featureCards'
 import { refreshOgIfAdmin } from '../share/og'
 import Ko from '../Ko'
+import { trackTitle } from '../analytics'
 import './Post.css'
 
 // 기획 게시물: 좌측에 글이 쭉, 우측 칸에는 글·사진이 따로 쌓여 스크롤하면 나란히 지나감
@@ -17,6 +18,7 @@ export default function Feature() {
   const data = useData()
   const post = data.features.find((f) => f.id === id)
   const [cards, setCards] = useState(null) // Share → 사진: 만든 카드들
+  useEffect(() => trackTitle(post?.title), [post?.title]) // 접속 기록에 글 제목
   if (!post) return data.loaded ? <Navigate to="/" replace /> : null
 
   const rows = alignedRows(post.body, post.side) || [{ text: post.body, blocks: post.side || [] }]

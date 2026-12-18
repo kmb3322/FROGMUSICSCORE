@@ -10,6 +10,7 @@ import { makeCards } from '../share/cards'
 import { refreshOgIfAdmin } from '../share/og'
 import { asLines } from '../components/PostImages'
 import Ko from '../Ko'
+import { trackAlbum } from '../analytics'
 import '../App.css'
 
 // 시즌 페이지 (/26FW, /26SS): 그 시즌 앨범을 한 장씩 넘겨 보는 뷰어
@@ -43,6 +44,10 @@ export default function Season({ code, startId }) {
 
   const active = Math.min(albums.length - 1, Math.max(0, Math.round(progress)))
   const album = albums[active]
+  // 접속 기록: 넘겨 본 앨범마다 머문 시간을 따로 (src/analytics.js)
+  useEffect(() => {
+    if (album) trackAlbum(album.id, `${album.artist} — ${album.title}`)
+  }, [album?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // 띠 위치 (문서 기준 좌표 — 페이지가 스크롤돼도 글과 같이 움직임)
   // 정보 띠: 아티스트 줄 위 ~ 점수 줄 아래 / 상단 띠: 로고 영역(로고 + 위아래 여백)

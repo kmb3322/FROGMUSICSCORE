@@ -6,6 +6,7 @@ import Login from './pages/Login'
 import Write from './pages/Write'
 import { isSeason, seasonAlbums } from './data/seasons'
 import { DataProvider, useData } from './data/store'
+import { VisitTracker } from './analytics'
 
 // /26FW, /26SS → 시즌 뷰어. ?album=id 로 시작 앨범 지정
 function SeasonRoute() {
@@ -25,6 +26,7 @@ export default function App() {
   return (
     <DataProvider>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+        <VisitTracker />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/post/:id" element={<Feature />} />

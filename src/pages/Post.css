@@ -299,3 +299,90 @@
   max-width: var(--left);
   margin: calc(var(--line) * 2) 0 0;
 }
+
+/* ── 접속자 정보 (글쓰기 화면 아래, components/VisitorPanel.jsx) ──
+   다른 화면처럼 한 크기 글씨, 보조 정보는 회색, 고른 것은 초록 띠 */
+.visitors {
+  margin-top: calc(var(--line) * 3);
+  display: flex;
+  flex-direction: column;
+}
+.visitor-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1em;
+  margin-bottom: calc(var(--line) / 2);
+}
+.visitor-muted {
+  color: var(--muted);
+}
+.visitor-search {
+  max-width: var(--left);
+  margin: calc(var(--line) / 2) 0;
+}
+.visitor-search::placeholder {
+  color: var(--muted);
+}
+.post-page .visitor-sum {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
+  width: 100%;
+  text-align: left;
+  white-space: pre-wrap;
+}
+.post-page .visitor-sum > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.post-page .visitor-sum > span:last-child {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.post-page .visitor-sum:hover,
+.visitor.is-open > .visitor-sum {
+  background: var(--accent);
+}
+.visitor.is-open > .visitor-sum .visitor-muted {
+  color: inherit;
+}
+.visitor-detail {
+  margin: calc(var(--line) / 2) 0 var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--gutter);
+}
+.visitor-kv {
+  display: contents;
+}
+.visitor-kv > span:first-child {
+  color: var(--muted);
+}
+.visitor-ua {
+  font-weight: 400;
+  word-break: break-all;
+}
+.visitor-sessions {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--line) / 2);
+}
+.visitor-session {
+  margin-top: calc(var(--line) / 2);
+}
+.visitor-page {
+  padding-left: 1em;
+  color: var(--muted);
+}
+.visitor-note {
+  margin-top: var(--line);
+}
+@media (max-width: 768px) {
+  .visitor-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visitor-kv > span:last-child {
+    margin-bottom: calc(var(--line) / 3);
+  }
+}
